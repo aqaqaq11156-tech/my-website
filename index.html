@@ -1,7 +1,433 @@
-دليل تشغيل ونشر موقع «رفيق الطالب»:
-1. على الكمبيوتر أو الهاتف: افتح ملف index.html مباشرة أو ارفعه مجاناً على https://app.netlify.com/drop
-2. التثبيت على سطح المكتب / الهاتف: بعد فتح الموقع، اضغط على زر «📲 تثبيت على الجهاز» في الأعلى ليُضاف كأيقونة تطبيق مستقل.
-3. تفعيل أرباح الإعلانات الآمنة للأطفال (Google AdSense):
-   - افتح ملف index.html وابحث عن RAFIQ_ADS_CONFIG
-   - ضع معرف الناشر publisherId (مثل ca-pub-XXXX) ورقم الوحدة الإعلانية slotId
-   - الموقع مضبوط تلقائياً على data-tag-for-child-directed-treatment="1" و requestNonPersonalizedAds=1 لضمان عرض إعلانات آمنة للأطفال فقط.
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>رفيق الطالب — منصة الدروس والتمارين والاختبارات</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --error: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .stats-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    main {
+      margin-top: 24px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      margin-right: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .exercise-box {
+      margin-top: 12px;
+      padding: 14px;
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 180px;
+      margin-left: 8px;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .ok {
+      color: var(--success);
+    }
+
+    .no {
+      color: var(--error);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .ad-slot {
+      margin-top: 24px;
+      padding: 14px;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      background: #ffffff;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <h1>رفيق الطالب</h1>
+          <p>دروس مبسطة، تمارين تطبيقية، واختبارات تفاعلية</p>
+        </div>
+        <div class="stats-badge">
+          النقاط المكتسبة: <span id="score-display">0</span>
+        </div>
+      </div>
+      <nav>
+        <button class="tab-btn active" data-tab="lessons">الدروس</button>
+        <button class="tab-btn" data-tab="exercises">التمارين</button>
+        <button class="tab-btn" data-tab="exam">الاختبار التفاعلي</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- قسم الدروس -->
+    <section id="lessons" class="section active">
+      <div class="card">
+        <span class="tag">الدرس 1 • الرياضيات</span>
+        <h2>فهم الكسور والأعداد العشرية</h2>
+        <p>
+          الكسر يمثل جزءاً من كل؛ فإذا قسمنا وحدة كاملة إلى 4 أجزاء متساوية وأخذنا جزءاً واحداً، فإننا نعبر عنه بالكسر 1/4، وهو يساوي 0.25 في الكتابة العشرية.
+        </p>
+        <button class="btn" onclick="addPoints(10, 'تم إتمام قراءة الدرس الأول بنجاح (+10 نقاط)')">أنهيت هذا الدرس</button>
+        <div id="lesson-msg" class="feedback ok"></div>
+      </div>
+
+      <div class="card">
+        <span class="tag">الدرس 2 • تنظيم الوقت والمراجعة</span>
+        <h2>طريقة المراجعة الفعالة قبل الفروض والاختبارات</h2>
+        <p>
+          قسّم وقت مراجعتك إلى جلسات قصيرة مركزة، وحل تمارين متنوعة بعد كل درس لتثبيت القواعد قبل الانتقال إلى الدرس التالي.
+        </p>
+        <button class="btn" onclick="addPoints(10, 'تم إتمام قراءة الدرس الثاني بنجاح (+10 نقاط)')">أنهيت هذا الدرس</button>
+      </div>
+    </section>
+
+    <!-- قسم التمارين -->
+    <section id="exercises" class="section">
+      <div class="card">
+        <span class="tag">تمرين تطبيقي</span>
+        <h2>احسب ناتج العملية التالية</h2>
+        <div class="exercise-box">
+          <p id="math-question" style="font-size: 1.1rem; font-weight: 700;"></p>
+          <div style="margin-top: 10px;">
+            <input type="number" id="math-answer" placeholder="اكتب الناتج" />
+            <button class="btn" style="margin-top: 0;" onclick="checkMathAnswer()">تحقق</button>
+            <button class="btn btn-secondary" style="margin-top: 0;" onclick="generateMathQuestion()">تمرين جديد</button>
+          </div>
+          <div id="math-feedback" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الاختبار التفاعلي -->
+    <section id="exam" class="section">
+      <div class="card">
+        <span class="tag">اختبار قصير</span>
+        <h2>اختبر معلوماتك</h2>
+        <p id="quiz-question" style="font-weight: 700; margin-top: 8px;"></p>
+        <div id="quiz-options"></div>
+        <div id="quiz-feedback" class="feedback"></div>
+        <button class="btn btn-secondary" onclick="nextQuizQuestion()">السؤال التالي</button>
+      </div>
+    </section>
+
+    <!-- مساحة إعلانية آمنة للأطفال -->
+    <div class="ad-slot" id="rafiq-ad-container">
+      مساحة إعلانية تعليمية آمنة (رفيق الطالب)
+    </div>
+  </main>
+
+  <script>
+    const RAFIQ_ADS_CONFIG = {
+      enabled: false,
+      publisherId: "ca-pub-XXXX",
+      slotId: "XXXXXXXXXX",
+      childDirectedTreatment: 1,
+      requestNonPersonalizedAds: 1
+    };
+
+    let score = Number(localStorage.getItem("rafiq_score") || 0);
+    const scoreEl = document.getElementById("score-display");
+    scoreEl.textContent = score;
+
+    function addPoints(pts, messageText) {
+      score += pts;
+      localStorage.setItem("rafiq_score", String(score));
+      scoreEl.textContent = score;
+      const msgEl = document.getElementById("lesson-msg");
+      if (msgEl && messageText) {
+        msgEl.textContent = messageText;
+      }
+    }
+
+    // التبديل بين التبويبات
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // توليد تمرين رياضي بأرقام متغيرة
+    let currentCorrectAnswer = 0;
+    function generateMathQuestion() {
+      const a = Math.floor(Math.random() * 20) + 5;
+      const b = Math.floor(Math.random() * 15) + 2;
+      currentCorrectAnswer = a + b;
+      document.getElementById("math-question").textContent = `ما ناتج جمع ${a} + ${b} ؟`;
+      document.getElementById("math-answer").value = "";
+      document.getElementById("math-feedback").textContent = "";
+    }
+
+    function checkMathAnswer() {
+      const val = Number(document.getElementById("math-answer").value);
+      const fb = document.getElementById("math-feedback");
+      if (val === currentCorrectAnswer) {
+        fb.textContent = "إجابة صحيحة! أحسنت (+15 نقطة)";
+        fb.className = "feedback ok";
+        addPoints(15);
+      } else {
+        fb.textContent = `إجابة غير صحيحة، الناتج الصحيح هو ${currentCorrectAnswer}.`;
+        fb.className = "feedback no";
+      }
+    }
+
+    // أسئلة الاختبار التفاعلي
+    const quizData = [
+      {
+        q: "ما القيمة العشرية للكسر 1/2 ؟",
+        options: ["0.5", "0.25", "2.0"],
+        answer: 0
+      },
+      {
+        q: "أي خطوة تساعد على تثبيت الدرس بعد شرحه؟",
+        options: ["تأجيل التمارين للأسبوع القادم", "حل تمارين تطبيقية مباشرة", "حفظ النص دون فهم"],
+        answer: 1
+      }
+    ];
+    let quizIndex = 0;
+
+    function renderQuiz() {
+      const item = quizData[quizIndex];
+      document.getElementById("quiz-question").textContent = item.q;
+      const optionsBox = document.getElementById("quiz-options");
+      const fb = document.getElementById("quiz-feedback");
+      fb.textContent = "";
+      optionsBox.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.textContent = opt;
+        button.onclick = () => {
+          if (idx === item.answer) {
+            fb.textContent = "ممتاز! إجابة صحيحة (+20 نقطة)";
+            fb.className = "feedback ok";
+            addPoints(20);
+          } else {
+            fb.textContent = "حاول مرة أخرى أو انتقل للسؤال التالي.";
+            fb.className = "feedback no";
+          }
+        };
+        optionsBox.appendChild(button);
+      });
+    }
+
+    function nextQuizQuestion() {
+      quizIndex = (quizIndex + 1) % quizData.length;
+      renderQuiz();
+    }
+
+    // تهيئة إعلانات آمنة للأطفال عند التفعيل
+    function initChildSafeAds() {
+      if (!RAFIQ_ADS_CONFIG.enabled) return;
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adsbygoogle.pauseAdRequests = RAFIQ_ADS_CONFIG.requestNonPersonalizedAds;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(RAFIQ_ADS_CONFIG.publisherId)}`;
+      script.setAttribute("data-tag-for-child-directed-treatment", String(RAFIQ_ADS_CONFIG.childDirectedTreatment));
+      script.crossOrigin = "anonymous";
+      document.head.appendChild(script);
+
+      const adBox = document.getElementById("rafiq-ad-container");
+      adBox.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${RAFIQ_ADS_CONFIG.publisherId}" data-ad-slot="${RAFIQ_ADS_CONFIG.slotId}" data-ad-format="auto" data-full-width-responsive="true" data-tag-for-child-directed-treatment="${RAFIQ_ADS_CONFIG.childDirectedTreatment}"></ins>`;
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }
+
+    generateMathQuestion();
+    renderQuiz();
+    initChildSafeAds();
+  </script>
+</body>
+</html>
